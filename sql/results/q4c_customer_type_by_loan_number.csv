@@ -1,0 +1,9 @@
+customer_type,loan_number,loans,default_12m_pct
+Existing customer,1,303,34.7
+Existing customer,2,14838,24.0
+Existing customer,3,13083,24.5
+Existing customer,4+,25720,17.9
+New customer,1,63025,37.3
+New customer,2,9905,32.6
+New customer,3,173,25.4
+New customer,4+,59,8.5
