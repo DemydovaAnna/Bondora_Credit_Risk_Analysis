@@ -18,7 +18,7 @@ Analysis of the Bondora peer-to-peer lending portfolio (179,235 loans, 2009–20
 8. Do countries differ in default risk after adjusting for the year of issue?
 
 ## Data
-[Bondora Peer to Peer Lending Loan Data (Kaggle)](https://www.kaggle.com/datasets/sid321axn/bondora-peer-to-peer-lending-loan-data): 179,235 loans, 112 columns, snapshot as of 20 July 2021. The raw file is not included (see [data/README.md](data/README.md)).
+[Bondora Peer to Peer Lending Loan Data (Kaggle)](https://www.kaggle.com/datasets/sid321axn/bondora-peer-to-peer-lending-loan-data): CSV file, 179,235 loans, 112 columns, snapshot as of 20 July 2021. The raw file is not included (see [data/README.md](data/README.md)).
 
 ## Tools
 - **Python** (pandas, NumPy, SciPy, statsmodels, Matplotlib): data validation, preparation and analysis for Questions 2, 5, 6, 7 and 8.
@@ -34,6 +34,7 @@ Analysis of the Bondora peer-to-peer lending portfolio (179,235 loans, 2009–20
 - Country comparison (Question 8): logistic regression adjusted for year of issue, with cluster-robust standard errors and Wald tests.
 
 ## Key findings
+- **Loan issuance:** the number of loans grew from 665 in 2009 to a peak of 55,839 in 2019, then fell by 50.7% to 27,519 in 2020. The 21,584 loans issued in 2021 cover only the period until 19 July and are not comparable with a full year.
 - **Country risk:** after adjusting for year of issue, the odds of 12-month default were 6.0 times higher in Spain and 3.3 times higher in Finland than in Estonia. Year-standardised default rates were 53.4%, 40.5% and 17.5%, respectively. The differences varied across years.
 - **Credit rating:** in the 2019 cohort, 12-month default rates increased from 8.1% for rating AA to 51.5% for rating F. The same rating did not imply the same observed risk across countries: in ratings D–F, Spain's default rates were approximately 1.7–2.2 times Estonia's.
 - **Loan amount and term:** the relationship between loan amount and default was not monotonic. The 2,000–3,499 amount band had the highest default rate (35.9%). Loans with a term of up to 24 had the lowest rate (21.4%; 15.6% after adjusting for year).
@@ -41,6 +42,13 @@ Analysis of the Bondora peer-to-peer lending portfolio (179,235 loans, 2009–20
 - **Age and income:** borrowers under 25 had the highest default rate (36.1% overall), and this was the highest age group in each of the three countries. The pooled income pattern was strongly influenced by country composition; within countries, the relationship was weak and non-monotonic.
 - **Recovery:** by the snapshot date, 16.2% of eligible exposure at default had been recovered, while 45.0% of eligible loans had no recorded principal recovery. Recovery increased with time since default, from 4.7% for loans defaulted less than one year earlier to 39.9% for loans defaulted five or more years earlier. Spain had the lowest country-level recovery rate (10.9%).
 - **Interest versus risk:** the simplified indicator was negative for Spain's D and E segments (−13.2 and −8.7). It highlights a mismatch between recorded interest and observed risk; it is not a profitability measure and does not identify a "best" segment.
+
+## Recommendations
+1. Establish country- and issue-year-specific risk benchmarks rather than relying on a single portfolio-wide default rate.
+2. Review pricing and underwriting criteria for Spain's D and E segments, where 12-month default rates were 44.6% and 51.0%, respectively, and country-level recovery was only 8.5% in the 2019 cohort.
+3. Review the assessment process for new-credit-customer loans and test whether additional verification or adjusted lending limits could reduce observed default risk.
+4. Use recovery patterns by time since default when planning collections and evaluating recovery performance, while accounting for the different observation periods.
+
 
 ## Limitations
 - This is an observational analysis; the results show associations and do not establish causal relationships.
